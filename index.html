@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCOS Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Pacifico&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #F4D1D1;
+            background-image: linear-gradient(to bottom right, #F4D1D1, #D8A7FF);
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-size: 100%;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #FFFFFF;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #6A4C9C;
+        }
+
+        h4 {
+            text-align: center;
+            color: purple;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #6A4C9C;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            border-radius: 12px;
+            border: 1px solid #D3A6D4;
+            background-color: #FBE1F4;
+            color: #6B6B6B;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background-color: #FF79B0;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #FF4D9B;
+        }
+
+        .result {
+            margin-top: 30px;
+            font-size: 20px;
+            text-align: center;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .result.positive {
+            background-color: #FFB3C6;
+        }
+
+        .result.negative {
+            background-color: #D8A7FF;
+        }
+
+        #recommendation-list {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #6A4C9C;
+            padding-left: 20px;
+        }
+
+        #recommendation-list li {
+            margin-bottom: 10px;
+            list-style-type: "🌸 ";
+        }
+
+        #stats-section {
+            margin-top: 40px;
+            background-color: #fff7fb;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        #stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        #stats-table th, #stats-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        #stats-table th {
+            background-color: #F4D1D1;
+            color: #333;
+        }
+
+        #graph-section {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        #graph {
+            width: 80%;
+            height: 400px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>PCOS Detection</h1>
+    <h4>By Aditi, Soni, Supriya</h4>
+    <form id="pcos-form">
+        <div class="form-group"><label>Age</label><input type="number" name="age" required></div>
+        <div class="form-group"><label>Weight (kg)</label><input type="number" name="weight" required></div>
+        <div class="form-group"><label>Height (cm)</label><input type="number" name="height" required></div>
+        <div class="form-group"><label>Blood Group</label>
+            <select name="blood_group" required>
+                <option value="11">A+</option>
+                <option value="12">A-</option>
+                <option value="13">B+</option>
+                <option value="14">B-</option>
+                <option value="15">O+</option>
+                <option value="16">O-</option>
+                <option value="17">AB+</option>
+                <option value="18">AB-</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Cycle Regularity</label>
+            <select name="cycle_regular" required>
+                <option value="1">Regular</option>
+                <option value="2">Irregular(2)</option>
+                <option value="3">Irregular(3)</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Weight Gain</label>
+            <select name="weight_gain" required>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Excess Hair Growth</label>
+            <select name="excess_hair" required>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Skin Darkening</label>
+            <select name="skin_darkening" required>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Hair Loss</label>
+            <select name="hair_loss" required>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Acne</label>
+            <select name="acne" required>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Fast Food Consumption</label>
+            <select name="fast_food" required>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Exercise</label>
+            <select name="exercise" required>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Mood Swings</label>
+            <select name="mood_swings" required>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Periods Regularity</label>
+            <select name="periods_regular" required>
+                <option value="1">Regular</option>
+                <option value="0">Irregular</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Period Duration (days)</label><input type="number" name="period_duration" required></div>
+        <button type="submit">Predict</button>
+    </form>
+
+    <div class="result" id="result"></div>
+    <ul id="recommendation-list"></ul>
+
+    <h2>Dataset Statistical Analysis</h2>
+    <div id="stats-section">
+        <table id="stats-table"><thead></thead><tbody></tbody></table>
+    </div>
+
+    <h2>New Patient Data Graphical Representation</h2>
+    <div id="graph-section">
+        <canvas id="graph"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+let globalStats = {};
+
+document.getElementById("pcos-form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+
+    const rawInput = [
+        +data.age, +data.weight, +data.height, +data.blood_group,
+        +data.cycle_regular, +data.weight_gain, +data.excess_hair,
+        +data.skin_darkening, +data.hair_loss, +data.acne,
+        +data.fast_food, +data.exercise, +data.mood_swings,
+        +data.periods_regular, +data.period_duration
+    ];
+
+    try {
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ data: [rawInput] })
+        });
+        const result = await response.json();
+
+        const resultText = document.getElementById("result");
+        const recList = document.getElementById("recommendation-list");
+
+        resultText.className = "result";
+        if (result.prediction === 1) {
+            resultText.textContent = "PCOS Diagnosis: Positive. Please consult a doctor.";
+            resultText.classList.add("positive");
+        } else {
+            resultText.textContent = "PCOS Diagnosis: Negative. Keep up the good habits!";
+            resultText.classList.add("negative");
+        }
+
+        recList.innerHTML = "";
+        result.recommendations.forEach(rec => {
+            const li = document.createElement("li");
+            li.textContent = rec;
+            recList.appendChild(li);
+        });
+
+        const normalizedData = normalizeInput(rawInput);
+        updateGraph(normalizedData);
+
+    } catch (error) {
+        console.error("Error:", error);
+        document.getElementById("result").textContent = "Error occurred. Try again.";
+    }
+});
+
+function normalizeInput(input) {
+    const normalized = [];
+    const keys = Object.keys(globalStats);
+    for (let i = 0; i < input.length; i++) {
+        const stats = globalStats[keys[i]];
+        const min = stats?.min ?? 0;
+        const max = stats?.max ?? 1;
+        const val = input[i];
+        const norm = (val - min) / (max - min);
+        normalized.push(Number.isFinite(norm) ? norm : 0);
+    }
+    return normalized;
+}
+
+async function loadStats() {
+    try {
+        const response = await fetch('/stats');
+        const stats = await response.json();
+        globalStats = stats;
+
+        const table = document.getElementById("stats-table");
+        const thead = table.querySelector("thead");
+        const tbody = table.querySelector("tbody");
+
+        const statTypes = Object.keys(stats);
+        let headerHTML = "<tr>";
+        statTypes.forEach(type => {
+            headerHTML += `<th>${type}</th>`;
+        });
+        headerHTML += "</tr>";
+        thead.innerHTML = headerHTML;
+
+        let bodyHTML = "";
+        statTypes.forEach(type => {
+            bodyHTML += `<tr><td>${type}</td><td>Min: ${stats[type].min}</td><td>Max: ${stats[type].max}</td></tr>`;
+        });
+        tbody.innerHTML = bodyHTML;
+
+    } catch (error) {
+        console.error("Error:", error);
+    }
+}
+
+function updateGraph(normalizedData) {
+    const ctx = document.getElementById("graph").getContext('2d');
+    const chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ["Age", "Weight", "Height", "Blood Group", "Cycle Regularity", "Weight Gain", "Excess Hair", "Skin Darkening", "Hair Loss", "Acne", "Fast Food", "Exercise", "Mood Swings", "Periods Regularity", "Period Duration"],
+            datasets: [{
+                label: "Normalized Input",
+                data: normalizedData,
+                backgroundColor: "rgba(255, 123, 163, 0.7)",
+                borderColor: "rgba(255, 79, 155, 1)",
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 1
+                }
+            }
+        }
+    });
+}
+
+window.onload = loadStats;
+</script>
+
+</body>
+</html>
